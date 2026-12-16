@@ -1,323 +1,729 @@
-<style>
-  .pix-card {
-    background: var(--card, #ffffff);
-    border: 1px solid var(--border, rgba(20, 20, 20, 0.12));
-    border-radius: 18px;
-    padding: clamp(18px, 3vw, 28px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
-    display: grid;
-    gap: 18px;
-  }
-
-  .pix-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .pix-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(16, 185, 129, 0.12);
-    color: #065f46;
-  }
-
-  .pix-amounts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
-    gap: 10px;
-  }
-
-  .amount {
-    appearance: none;
-    border: 1.5px solid var(--border, rgba(20, 20, 20, 0.15));
-    background: #fff;
-    color: inherit;
-    border-radius: 12px;
-    padding: 12px 10px;
-    font-weight: 700;
-    font-size: 0.98rem;
-    cursor: pointer;
-    transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-  }
-
-  .amount:hover {
-    transform: translateY(-1px);
-    border-color: var(--primary, #e11d48);
-  }
-
-  .amount.active {
-    background: var(--primary, #e11d48);
-    border-color: var(--primary, #e11d48);
-    color: #ffffff;
-    box-shadow: 0 6px 16px rgba(225, 29, 72, 0.25);
-  }
-
-  .pix-custom-row {
-    display: grid;
-    gap: 8px;
-  }
-
-  .pix-custom-row label {
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-
-  .pix-input-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  .pix-prefix {
-    position: absolute;
-    left: 14px;
-    font-weight: 700;
-    opacity: 0.7;
-    pointer-events: none;
-  }
-
-  .pix-custom-input {
-    width: 100%;
-    padding: 12px 14px 12px 42px;
-    border-radius: 12px;
-    border: 1.5px solid var(--border, rgba(20, 20, 20, 0.15));
-    font-size: 1rem;
-    font-weight: 600;
-  }
-
-  .pix-box {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: rgba(0, 0, 0, 0.035);
-    border: 1px dashed rgba(0, 0, 0, 0.2);
-  }
-
-  .pix-meta {
-    display: grid;
-    gap: 4px;
-    min-width: 0;
-  }
-
-  .pix-label {
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    opacity: 0.7;
-    font-weight: 700;
-  }
-
-  .pix-key {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.95rem;
-    font-weight: 700;
-    word-break: break-all;
-  }
-
-  .pix-summary {
-    font-size: 0.92rem;
-    opacity: 0.85;
-  }
-
-  .donate-action {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-
-  .copy,
-  .donate-action .btn {
-    appearance: none;
-    border: none;
-    border-radius: 12px;
-    padding: 12px 18px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
-  }
-
-  .copy {
-    background: #111827;
-    color: #ffffff;
-  }
-
-  .copy.copied {
-    background: #059669;
-  }
-
-  .donate-action .btn {
-    background: var(--primary, #e11d48);
-    color: #ffffff;
-  }
-
-  .copy:hover,
-  .donate-action .btn:hover {
-    transform: translateY(-1px);
-    opacity: 0.95;
-  }
-
-  .pix-feedback {
-    min-height: 20px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: #065f46;
-  }
-</style>
-
-<section id="doar" class="pix-card" aria-label="Doação via Pix">
-  <div class="pix-header">
-    <div>
-      <span class="pix-badge">Pix instantâneo • Reconstrução do abrigo</span>
-    </div>
-    <span class="pix-summary" id="pixSelectedSummary">Valor sugerido: R$ 50,00</span>
-  </div>
-
-  <div class="pix-amounts" role="group" aria-label="Valores sugeridos para doação">
-    <button type="button" class="amount" data-value="25">R$ 25</button>
-    <button type="button" class="amount active" data-value="50">R$ 50</button>
-    <button type="button" class="amount" data-value="100">R$ 100</button>
-    <button type="button" class="amount" data-value="250">R$ 250</button>
-  </div>
-
-  <div class="pix-custom-row">
-    <label for="customAmount">Ou digite outro valor (R$)</label>
-    <div class="pix-input-wrap">
-      <span class="pix-prefix">R$</span>
-      <input
-        id="customAmount"
-        class="pix-custom-input"
-        type="number"
-        min="1"
-        step="0.01"
-        placeholder="50,00"
-        inputmode="decimal"
-      />
-    </div>
-  </div>
-
-  <div class="pix-box">
-    <div class="pix-meta">
-      <span class="pix-label">Chave Pix (E-mail / Aleatória)</span>
-      <span class="pix-key" id="pixKeyText">doacoes@amorqueacolhe.org.br</span>
-    </div>
-    <button type="button" class="copy" id="copyPixBtn">Copiar chave Pix</button>
-  </div>
-
-  <div class="donate-action">
-    <button type="button" class="btn" id="confirmIntentBtn">Confirmar valor e copiar resumo</button>
-    <span class="pix-feedback" id="pixFeedback" role="status" aria-live="polite"></span>
-  </div>
-</section>
-
-<script>
-  (() => {
-    const amountButtons = Array.from(document.querySelectorAll('.pix-amounts .amount'));
-    const customInput = document.getElementById('customAmount');
-    const summaryEl = document.getElementById('pixSelectedSummary');
-    const pixKeyEl = document.getElementById('pixKeyText');
-    const copyBtn = document.getElementById('copyPixBtn');
-    const intentBtn = document.getElementById('confirmIntentBtn');
-    const feedbackEl = document.getElementById('pixFeedback');
-
-    let currentAmount = 50;
-
-    function formatBRL(value) {
-      const num = Number(value);
-      if (!Number.isFinite(num) || num <= 0) return 'Valor livre';
-      return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amor que Acolhe — Reconstrução do Abrigo</title>
+  <meta name="description" content="Ajude a reconstruir o abrigo Amor que Acolhe após o incêndio. Doe com rapidez, segurança e transparência." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --surface: #ffffff;
+      --primary: #d9532f;
+      --primary-dark: #b93f1f;
+      --accent: #1f7a68;
+      --text: #222222;
+      --muted: #666666;
+      --border: #ece4dc;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(34, 34, 34, 0.08);
     }
 
-    function updateSummary() {
-      summaryEl.textContent = currentAmount > 0
-        ? `Valor selecionado: ${formatBRL(currentAmount)}`
-        : 'Valor livre (informe no app do seu banco)';
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    function setFeedback(message, isError = false) {
-      feedbackEl.textContent = message;
-      feedbackEl.style.color = isError ? '#b91c1c' : '#065f46';
+    html {
+      scroll-behavior: smooth;
     }
 
-    async function copyText(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return true;
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      background: var(--primary-dark);
+      color: #fff;
+      text-align: center;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 10px 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 250, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: #175e50;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary-dark);
+      border: 2px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #fde8e1;
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.9rem;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fde8e1;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #efe6de;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 42%;
+      background: linear-gradient(90deg, var(--primary), #f07d52);
+      border-radius: 999px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stats strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .stats span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 44px 0;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 680px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Área de Doação / Gateway Embutido */
+    .donate-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .amounts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .amount-btn {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .amount-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .amount-btn.active {
+      border-color: var(--primary);
+      background: #fde8e1;
+      color: var(--primary-dark);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .status-msg.error {
+      color: #b91c1c;
+    }
+
+    .embed-wrapper {
+      display: none;
+      margin-top: 22px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .embed-wrapper.show {
+      display: block;
+    }
+
+    .embed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: #faf6f2;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .embed-frame {
+      width: 100%;
+      height: 620px;
+      border: none;
+      display: block;
+      background: #fff;
+    }
+
+    .gateway-fallback {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .gateway-fallback a {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 18px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+
+    .mobile-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      z-index: 50;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .mobile-cta .btn {
+      width: 100%;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 32px;
       }
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      const ok = document.execCommand('copy');
-      document.body.removeChild(textarea);
-      return ok;
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .amounts {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-cta {
+        display: block;
+      }
+      .embed-frame {
+        height: 540px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    Campanha emergencial para reconstrução do Abrigo Amor que Acolhe
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">🐾 Amor que Acolhe</a>
+      <nav class="nav-links">
+        <a href="#historia">História</a>
+        <a href="#destino">Para onde vai</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#doar" class="btn btn-sm">Doar agora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">Reconstrução Urgente</span>
+        <h1>Ajude a reconstruir o abrigo e devolver segurança aos animais</h1>
+        <p>
+          Após o incêndio que atingiu nossa estrutura, estamos mobilizando doações para reconstruir os espaços, garantir atendimento veterinário, alimentação e acolhimento digno para cada animal resgatado.
+        </p>
+        <a href="#doar" class="btn">Doar agora</a>
+      </div>
+
+      <div class="hero-card">
+        <div class="progress-header">
+          <span>Arrecadado até agora</span>
+          <span>Meta: R$ 50.000</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+        <p style="font-size:0.9rem; color:var(--muted);">
+          Cada contribuição faz diferença imediata na compra de materiais, ração e medicamentos.
+        </p>
+        <div class="stats">
+          <div>
+            <strong>100%</strong>
+            <span>Transparência</span>
+          </div>
+          <div>
+            <strong>Rápido</strong>
+            <span>Via Gateway</span>
+          </div>
+          <div>
+            <strong>Seguro</strong>
+            <span>Sem sair do site</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="historia">
+      <h2 class="section-title">Nossa história</h2>
+      <p class="section-subtitle">
+        O abrigo Amor que Acolhe nasceu para dar uma segunda chance a cães e gatos em situação de abandono. Com o incêndio, perdemos parte fundamental das baias, estoque de ração e equipamentos básicos — mas não perdemos a vontade de recomeçar.
+      </p>
+    </section>
+
+    <section id="destino">
+      <h2 class="section-title">Para onde vai sua doação</h2>
+      <p class="section-subtitle">
+        Prestamos contas de cada etapa da reconstrução e do cuidado diário com os animais.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Reconstrução das baias</h3>
+          <p>Telhado, alvenaria, piso lavável e cercamento seguro para abrigar os animais da chuva e do frio.</p>
+        </div>
+        <div class="card">
+          <h3>Saúde e veterinário</h3>
+          <p>Consultas, curativos, vacinas, medicamentos e acompanhamento para os animais resgatados.</p>
+        </div>
+        <div class="card">
+          <h3>Alimentação e higiene</h3>
+          <p>Ração de qualidade, comedouros, cobertores e produtos de limpeza para manter o abrigo saudável.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="doar">
+      <div class="donate-box">
+        <h2 class="section-title" style="text-align:center;">Faça sua doação</h2>
+        <p class="section-subtitle" style="text-align:center; margin:0 auto 18px;">
+          Escolha um valor ou digite quanto deseja ajudar para carregar o pagamento aqui mesmo na página.
+        </p>
+
+        <div class="amounts" role="group" aria-label="Valores sugeridos">
+          <button type="button" class="amount-btn" data-value="20">R$ 20</button>
+          <button type="button" class="amount-btn active" data-value="50">R$ 50</button>
+          <button type="button" class="amount-btn" data-value="100">R$ 100</button>
+          <button type="button" class="amount-btn" data-value="200">R$ 200</button>
+        </div>
+
+        <div class="field">
+          <label for="customAmount">Outro valor (R$)</label>
+          <input id="customAmount" type="number" min="1" step="0.01" value="50" placeholder="Ex.: 35.00" />
+        </div>
+
+        <button id="openEmbedBtn" type="button" class="btn" style="width:100%;">
+          Pagar aqui na página
+        </button>
+
+        <div id="statusMsg" class="status-msg" aria-live="polite"></div>
+
+        <div id="embedWrapper" class="embed-wrapper">
+          <div class="embed-header">
+            <span>Checkout seguro — raulspay.site</span>
+            <button id="closeEmbedBtn" type="button" class="btn btn-outline btn-sm">Fechar</button>
+          </div>
+          <iframe
+            id="gatewayFrame"
+            class="embed-frame"
+            src="about:blank"
+            title="Pagamento via gateway raulspay.site"
+            allow="clipboard-write; payment"
+          ></iframe>
+        </div>
+
+        <p class="gateway-fallback">
+          Se a tela de pagamento não carregar aqui por bloqueio do navegador,
+          <a id="externalGatewayLink" href="https://raulspay.site/pay/2-5c2921" target="_blank" rel="noopener noreferrer">clique aqui para abrir o checkout em nova aba</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="section-title">Perguntas frequentes</h2>
+      <div class="faq-item">
+        <button type="button" class="faq-question">Como funciona a doação pelo site? <span>+</span></button>
+        <div class="faq-answer">
+          Você escolhe ou informa o valor desejado e clica em "Pagar aqui na página" para abrir o checkout do gateway diretamente dentro do site.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">Posso doar qualquer valor? <span>+</span></button>
+        <div class="faq-answer">
+          Sim! Você pode selecionar um dos valores sugeridos ou digitar qualquer valor a partir de R$ 1,00 no campo "Outro valor".
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">Como acompanho a prestação de contas? <span>+</span></button>
+        <div class="faq-answer">
+          Atualizamos periodicamente as notas fiscais, fotos da obra e relatórios de uso dos recursos arrecadados nos canais oficiais da campanha.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Amor que Acolhe — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-cta">
+    <a href="#doar" class="btn">Doar agora</a>
+  </div>
+
+  <script>
+    const GATEWAY_URL = "https://raulspay.site/pay/2-5c2921";
+
+    const amountButtons = document.querySelectorAll(".amount-btn");
+    const customAmountInput = document.getElementById("customAmount");
+    const openEmbedBtn = document.getElementById("openEmbedBtn");
+    const closeEmbedBtn = document.getElementById("closeEmbedBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const embedWrapper = document.getElementById("embedWrapper");
+    const gatewayFrame = document.getElementById("gatewayFrame");
+    const externalGatewayLink = document.getElementById("externalGatewayLink");
+
+    function buildGatewayUrl(amount) {
+      const url = new URL(GATEWAY_URL);
+      url.searchParams.set("amount", amount.toFixed(2));
+      return url.toString();
+    }
+
+    function updateFallbackLink() {
+      const amount = parseFloat(customAmountInput.value);
+      if (!isNaN(amount) && amount >= 1) {
+        externalGatewayLink.href = buildGatewayUrl(amount);
+      } else {
+        externalGatewayLink.href = GATEWAY_URL;
+      }
     }
 
     amountButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const val = Number(btn.dataset.value);
-        currentAmount = val;
-        customInput.value = val.toFixed(2);
-        amountButtons.forEach((b) => b.classList.toggle('active', b === btn));
-        updateSummary();
-        setFeedback(`Selecionado ${formatBRL(val)}.`);
+      btn.addEventListener("click", () => {
+        amountButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        customAmountInput.value = btn.dataset.value;
+        statusMsg.textContent = "";
+        updateFallbackLink();
       });
     });
 
-    customInput.addEventListener('input', () => {
-      const raw = parseFloat(customInput.value);
-      currentAmount = Number.isFinite(raw) && raw > 0 ? raw : 0;
-      amountButtons.forEach((btn) => {
-        btn.classList.toggle('active', Number(btn.dataset.value) === currentAmount);
+    customAmountInput.addEventListener("input", () => {
+      const val = customAmountInput.value;
+      amountButtons.forEach((b) => {
+        b.classList.toggle("active", b.dataset.value === val);
       });
-      updateSummary();
+      statusMsg.textContent = "";
+      updateFallbackLink();
     });
 
-    copyBtn.addEventListener('click', async () => {
-      const key = pixKeyEl.textContent.trim();
-      try {
-        const copied = await copyText(key);
-        if (!copied) throw new Error('copy failed');
-        copyBtn.textContent = 'Chave copiada!';
-        copyBtn.classList.add('copied');
-        setFeedback('Chave Pix copiada. Abra o app do seu banco e cole na área Pix.');
-        setTimeout(() => {
-          copyBtn.textContent = 'Copiar chave Pix';
-          copyBtn.classList.remove('copied');
-        }, 2500);
-      } catch {
-        setFeedback('Não foi possível copiar automaticamente. Selecione e copie a chave manualmente.', true);
+    openEmbedBtn.addEventListener("click", () => {
+      const amount = parseFloat(customAmountInput.value);
+      if (isNaN(amount) || amount < 1) {
+        statusMsg.textContent = "Informe um valor válido (mínimo R$ 1,00).";
+        statusMsg.classList.add("error");
+        return;
       }
+
+      const targetUrl = buildGatewayUrl(amount);
+      externalGatewayLink.href = targetUrl;
+      gatewayFrame.src = targetUrl;
+      embedWrapper.classList.add("show");
+      statusMsg.classList.remove("error");
+      statusMsg.textContent = `Checkout carregado para R$ ${amount.toFixed(2).replace(".", ",")}.`;
+      embedWrapper.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
-    intentBtn.addEventListener('click', async () => {
-      const key = pixKeyEl.textContent.trim();
-      const valorTexto = currentAmount > 0 ? formatBRL(currentAmount) : 'valor a definir no app';
-      const resumo = `Campanha Amor que Acolhe — Pix: ${key} | Valor: ${valorTexto}`;
-      try {
-        await copyText(resumo);
-        setFeedback(`Resumo copiado (${valorTexto}). Agora basta concluir a transferência no seu banco.`);
-      } catch {
-        setFeedback(`Chave ${key} pronta para ${valorTexto}.`, false);
-      }
+    closeEmbedBtn.addEventListener("click", () => {
+      embedWrapper.classList.remove("show");
+      gatewayFrame.src = "about:blank";
+      statusMsg.textContent = "";
     });
 
-    customInput.value = currentAmount.toFixed(2);
-    updateSummary();
-  })();
-</script>
+    document.querySelectorAll(".faq-question").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const open = item.classList.toggle("open");
+        btn.querySelector("span").textContent = open ? "−" : "+";
+      });
+    });
+
+    updateFallbackLink();
+  </script>
+</body>
+</html>
