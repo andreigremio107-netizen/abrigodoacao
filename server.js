@@ -1,5 +1,9 @@
-const express = require("express");
-const path = require("path");
+import express from "express";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -7,7 +11,6 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve os arquivos estáticos da pasta public (e fallback para a raiz se necessário)
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.static(__dirname));
 
@@ -145,20 +148,17 @@ async function handleCreatePix(req, res) {
   }
 }
 
-// Rotas aceitas para gerar Pix
 app.post("/api/pix", handleCreatePix);
 app.post("/pix", handleCreatePix);
 app.post("/gerar-pix", handleCreatePix);
 app.post("/charges", handleCreatePix);
 
-// Webhook opcional para receber avisos de pagamento
 app.post("/webhook", (req, res) => {
   console.log("Webhook recebido:", req.body);
   res.status(200).json({ received: true });
 });
 
-// Rota principal garantindo entrega do index.html
-app.get("/{*splat}", (req, res) => {
+app.get("*", (req, res) => {
   const publicIndex = path.join(__dirname, "public", "index.html");
   const rootIndex = path.join(__dirname, "index.html");
   res.sendFile(publicIndex, (err) => {
