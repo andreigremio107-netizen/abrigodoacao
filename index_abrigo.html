@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <meta name="description" content="Ajude na reconstrução do abrigo e no cuidado dos animais após o incêndio.">
+  <title>Ajude nosso abrigo a recomeçar</title>
+  <style>
+    :root {
+      --green: #173b32;
+      --green-2: #245747;
+      --cream: #fbf8f1;
+      --ink: #202923;
+      --muted: #64716a;
+      --orange: #ef9d43;
+      --white: #fff;
+      --shadow: 0 16px 45px rgba(21, 49, 39, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--cream);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1100px, calc(100% - 36px)); margin: auto; }
+    header { background: var(--green); color: white; }
+    .nav {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2px; }
+    .brand-mark {
+      width: 39px; height: 39px; display: grid; place-items: center;
+      border-radius: 13px; background: rgba(255,255,255,.14); font-size: 22px;
+    }
+    .nav a { text-decoration: none; font-weight: 700; }
+    .nav-cta { background: var(--orange); color: #2b2115; padding: 10px 17px; border-radius: 999px; }
+    .hero { padding: 62px 0 68px; background: linear-gradient(135deg, #173b32, #245747); color: white; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 42px; }
+    .eyebrow {
+      display: inline-block; padding: 6px 12px; border: 1px solid rgba(255,255,255,.3);
+      border-radius: 999px; color: #f8d8ae; font-size: 13px; font-weight: 750;
+      letter-spacing: .5px; text-transform: uppercase;
+    }
+    h1 { margin: 18px 0 16px; font-size: clamp(36px, 5vw, 58px); line-height: 1.06; letter-spacing: -1.8px; }
+    .hero p { max-width: 570px; color: rgba(255,255,255,.84); font-size: 18px; margin: 0 0 25px; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      border: 0; border-radius: 12px; padding: 15px 23px; background: var(--orange);
+      color: #2b2115; text-decoration: none; font-weight: 850; font-size: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.16); transition: transform .18s, filter .18s;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .safe-note { margin-top: 12px !important; font-size: 12px !important; color: rgba(255,255,255,.68) !important; }
+    .hero-photo { position: relative; }
+    .hero-photo img {
+      width: 100%; height: 390px; object-fit: cover; border-radius: 22px;
+      box-shadow: 0 22px 55px rgba(0,0,0,.28); display: block;
+    }
+    .photo-label {
+      position: absolute; left: 14px; bottom: 14px; background: rgba(17,34,28,.88);
+      color: white; padding: 8px 12px; border-radius: 9px; font-size: 12px;
+    }
+    section { padding: 66px 0; }
+    .section-heading { max-width: 680px; margin: 0 auto 30px; text-align: center; }
+    .section-heading h2 { margin: 0 0 10px; font-size: clamp(27px, 4vw, 38px); line-height: 1.15; color: var(--green); }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .story {
+      display: grid; grid-template-columns: .9fr 1.1fr; gap: 34px; align-items: center;
+    }
+    .story img { width: 100%; height: 330px; object-fit: cover; border-radius: 18px; box-shadow: var(--shadow); }
+    .story h2 { color: var(--green); font-size: 30px; line-height: 1.15; margin: 0 0 14px; }
+    .story p { color: var(--muted); margin: 0 0 13px; }
+    .gallery { background: #f1eee6; }
+    .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .photos figure { margin: 0; }
+    .photos img { width: 100%; height: 270px; object-fit: cover; border-radius: 16px; display: block; }
+    figcaption { color: var(--muted); font-size: 13px; padding: 9px 2px 0; }
+    .donate { padding: 70px 0; }
+    .donate-card {
+      background: white; border-radius: 24px; padding: 42px 24px; text-align: center;
+      box-shadow: var(--shadow); border: 1px solid #ece9e0;
+    }
+    .heart { font-size: 34px; }
+    .donate-card h2 { color: var(--green); font-size: clamp(28px, 4vw, 39px); line-height: 1.15; margin: 8px 0 12px; }
+    .donate-card p { color: var(--muted); max-width: 600px; margin: 0 auto 22px; }
+    .trust { font-size: 12px !important; margin-top: 13px !important; }
+    footer { background: #102d26; color: rgba(255,255,255,.75); padding: 25px 0; font-size: 13px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .mobile-donate { display: none; }
+    @media (max-width: 760px) {
+      .nav { min-height: 64px; }
+      .nav-cta { padding: 8px 13px; font-size: 13px; }
+      .hero { padding: 42px 0 48px; }
+      .hero-grid, .story { grid-template-columns: 1fr; gap: 28px; }
+      .hero-photo { order: -1; }
+      .hero-photo img { height: 260px; }
+      .hero p { font-size: 16px; }
+      section { padding: 48px 0; }
+      .story img { height: 250px; }
+      .photos { grid-template-columns: 1fr; }
+      .photos img { height: 240px; }
+      .donate-card { padding: 34px 19px; }
+      .mobile-donate {
+        display: block; position: fixed; z-index: 10; bottom: 0; left: 0; right: 0;
+        padding: 11px 18px calc(11px + env(safe-area-inset-bottom));
+        background: rgba(251,248,241,.96); border-top: 1px solid #e7e2d7;
+        backdrop-filter: blur(10px);
+      }
+      .mobile-donate .button { width: 100%; padding: 13px; }
+      body { padding-bottom: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Para personalizar: troque "Nosso Abrigo" pelo nome verdadeiro do abrigo. -->
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><span class="brand-mark">🐾</span><span>Nosso Abrigo</span></div>
+      <a class="nav-cta" href="https://www.levantpay.click/pay/apoie-o-abrigo-f10abc" target="_blank" rel="noopener noreferrer">Fazer uma doação</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Precisamos recomeçar</span>
+          <h1>Nosso abrigo foi atingido por um incêndio.</h1>
+          <p>Perdemos nossa estrutura e muitos dos recursos usados no cuidado dos animais. Agora, precisamos de ajuda para reconstruir e continuar oferecendo proteção, alimento e carinho.</p>
+          <a class="button" href="https://www.levantpay.click/pay/apoie-o-abrigo-f10abc" target="_blank" rel="noopener noreferrer">❤️ Quero ajudar com uma doação</a>
+          <p class="safe-note">Ao clicar, você será encaminhado à página de pagamento.</p>
+        </div>
+        <div class="hero-photo">
+          <img src="imagens/abrigo-apos-incendio.jpg" alt="Área do abrigo após o incêndio">
+          <span class="photo-label">Imagens da situação do abrigo</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap story">
+        <img src="imagens/animais-acolhidos.jpg" alt="Cães acolhidos no abrigo">
+        <div>
+          <h2>Os animais ainda precisam de nós.</h2>
+          <p>O incêndio deixou o abrigo em uma situação muito difícil. Além dos danos no espaço, perdemos materiais e recursos importantes para manter a rotina de cuidado.</p>
+          <p>Qualquer contribuição pode ajudar nessa retomada. Se não puder doar, compartilhar esta página também faz diferença.</p>
+          <a class="button" href="https://www.levantpay.click/pay/apoie-o-abrigo-f10abc" target="_blank" rel="noopener noreferrer">Ajudar agora</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>O que aconteceu</h2>
+          <p>Estas imagens mostram a situação registrada após o incêndio.</p>
+        </div>
+        <div class="photos">
+          <figure>
+            <img src="imagens/local-atingido.jpg" alt="Área atingida pelo incêndio">
+            <figcaption>O espaço e os materiais do abrigo foram atingidos.</figcaption>
+          </figure>
+          <figure>
+            <img src="imagens/abrigo-apos-incendio.jpg" alt="Estrutura danificada do abrigo">
+            <figcaption>Precisamos de apoio para reconstruir a estrutura.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="donate" id="doar">
+      <div class="wrap">
+        <div class="donate-card">
+          <div class="heart">💚</div>
+          <h2>Ajude nosso abrigo a recomeçar</h2>
+          <p>Doe o valor que puder. Toda ajuda é bem-vinda e contribui para que possamos seguir cuidando dos animais.</p>
+          <a class="button" href="https://www.levantpay.click/pay/apoie-o-abrigo-f10abc" target="_blank" rel="noopener noreferrer">🐾 Doar agora</a>
+          <p class="trust">Pagamento realizado em página externa do serviço de pagamento.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Nosso Abrigo • Campanha de arrecadação</span>
+      <span>Obrigado por ajudar e compartilhar. 💚</span>
+    </div>
+  </footer>
+
+  <div class="mobile-donate">
+    <a class="button" href="https://www.levantpay.click/pay/apoie-o-abrigo-f10abc" target="_blank" rel="noopener noreferrer">❤️ Doar para o abrigo</a>
+  </div>
+</body>
+</html>
